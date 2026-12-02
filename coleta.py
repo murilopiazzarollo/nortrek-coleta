@@ -2,7 +2,7 @@ import requests
 import pandas as pd
 from datetime import datetime
 
-TOKEN = "SEU_TOKEN"
+TOKEN = "ntrk_91478ed81bf6ae0cdc4a59eb40c82971bd35a1b267157e59"
 
 url = "https://nortrek.carsten.com.br/api/RelPlacas.php"
 
