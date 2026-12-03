@@ -1,10 +1,10 @@
+import os
 import requests
 import pandas as pd
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
 TOKEN = "ntrk_91478ed81bf6ae0cdc4a59eb40c82971bd35a1b267157e59"
-
 
 URL = "https://nortrek.carsten.com.br/api/RelPlacas.php"
 
@@ -13,11 +13,12 @@ headers = {
 }
 
 resp = requests.get(URL, headers=headers)
+
 resp.raise_for_status()
 
 dados = resp.json()
 
-# Extrai apenas os registros
+# Extrai apenas a lista de registros
 df_novo = pd.DataFrame(dados["data"])
 
 # Horário de Brasília
@@ -30,6 +31,7 @@ ARQUIVO = "dados.csv"
 
 # Mantém histórico
 if os.path.exists(ARQUIVO):
+
     df_antigo = pd.read_csv(
         ARQUIVO,
         sep=";",
@@ -41,6 +43,7 @@ if os.path.exists(ARQUIVO):
         [df_antigo, df_novo],
         ignore_index=True
     )
+
 else:
     df_final = df_novo
 
@@ -53,6 +56,14 @@ df_final.to_csv(
 )
 
 print(
-    f"Coleta realizada em {agora.strftime('%d/%m/%Y %H:%M:%S')} "
-    f"- {len(df_novo)} registros adicionados"
+    f"Coleta realizada com sucesso em "
+    f"{agora.strftime('%d/%m/%Y %H:%M:%S')}"
+)
+
+print(
+    f"Registros adicionados: {len(df_novo)}"
+)
+
+print(
+    f"Total de registros no histórico: {len(df_final)}"
 )
